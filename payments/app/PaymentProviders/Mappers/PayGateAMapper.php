@@ -2,7 +2,7 @@
 
 namespace App\PaymentProviders\Mappers;
 
-class PayGateAMapper
+class PayGateAMapper extends Mapper
 {
 
 }
