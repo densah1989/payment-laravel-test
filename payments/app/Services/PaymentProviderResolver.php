@@ -2,17 +2,24 @@
 
 namespace App\Services;
 
+use App\Helpers\ProviderHelper;
 use App\Interfaces\PaymentProvider;
 
-readonly class PaymentProviderResolver
+class PaymentProviderResolver
 {
+    /**
+     * @param  array<string, PaymentProvider>  $providers
+     */
     public function __construct(
-        private array $providers // ['paygate_a' => PayGateA, ...]
-    ) {}
+        private readonly array $providers,
+    ) {
+    }
 
     public function resolve(string $provider): PaymentProvider
     {
-        return $this->providers[$provider]
-            ?? throw new \InvalidArgumentException("Unknown provider: $provider");
+        $normalizedProvider = ProviderHelper::normalize($provider);
+
+        return $this->providers[$normalizedProvider]
+            ?? throw new \InvalidArgumentException("Unknown provider: {$normalizedProvider}");
     }
 }
