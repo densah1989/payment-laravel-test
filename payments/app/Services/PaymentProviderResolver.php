@@ -1,8 +1,9 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\Services;
 
-use App\Helpers\ProviderHelper;
 use App\Interfaces\PaymentProvider;
 
 class PaymentProviderResolver
@@ -17,9 +18,7 @@ class PaymentProviderResolver
 
     public function resolve(string $provider): PaymentProvider
     {
-        $normalizedProvider = ProviderHelper::normalize($provider);
-
-        return $this->providers[$normalizedProvider]
-            ?? throw new \InvalidArgumentException("Unknown provider: {$normalizedProvider}");
+        return $this->providers[$provider]
+            ?? throw new \InvalidArgumentException("Unknown provider: {$provider}");
     }
 }

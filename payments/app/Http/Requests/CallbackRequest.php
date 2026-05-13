@@ -1,37 +1,30 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\Http\Requests;
 
-use App\Enums\Provider;
-use App\Helpers\ProviderHelper;
+use App\Services\PaymentProviderResolver;
+use Illuminate\Contracts\Container\BindingResolutionException;
+use Illuminate\Contracts\Container\CircularDependencyException;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CallbackRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true; //removed to save time and don't implementing authorization
+        return true;
     }
 
+    /**
+     * @throws CircularDependencyException
+     * @throws BindingResolutionException
+     */
     public function rules(): array
     {
-        return match ($this->normalizeProvider()) {
-            Provider::A->value => [
-                'payment_id' => ['required', 'string'],
-                'merchant_order_id' => ['required', 'string'],
-                'status' => ['required', 'string', 'in:new,paid,rejected'],
-            ],
-            Provider::B->value => [
-                'id' => ['required', 'string'],
-                'order' => ['required', 'string'],
-                'state' => ['required', 'string', 'in:created,success,error'],
-            ],
-            default     => throw new \InvalidArgumentException("Unknown provider: {$this->route('provider')}"),
-        };
-    }
+        $provider = app(PaymentProviderResolver::class)
+            ->resolve($this->route('provider'));
 
-    private function normalizeProvider(): string
-    {
-        return ProviderHelper::normalize($this->route('provider'));
+        return $provider->getCallbackRules();
     }
 }

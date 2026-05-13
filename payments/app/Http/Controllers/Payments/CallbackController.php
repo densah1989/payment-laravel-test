@@ -1,8 +1,9 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\Http\Controllers\Payments;
 
-use App\Helpers\ProviderHelper;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CallbackRequest;
 use App\Services\PaymentService;
@@ -18,7 +19,7 @@ class CallbackController extends Controller
     public function handlePaymentCallback(CallbackRequest $request, string $provider): JsonResponse
     {
         $payment = $this->paymentService->handleCallback(
-            provider: ProviderHelper::normalize($provider),
+            provider: $provider,
             rawData: $request->validated(),
         );
 

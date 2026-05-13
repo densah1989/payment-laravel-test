@@ -1,9 +1,10 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\PaymentProviders\DTOs;
 
 use App\Http\Requests\CreatePaymentRequest;
-use App\Models\Order;
 
 class CreatePaymentDTO
 {
@@ -12,21 +13,17 @@ class CreatePaymentDTO
         private readonly float $amount,
         private readonly string $currency,
         private readonly int $orderId,
-        private readonly int $userId,
         private readonly ?string $description = null,
     ) {
     }
 
     public static function fromRequest(CreatePaymentRequest $request): self
     {
-        $userId = Order::where('id', $request->input('order_id'))->value('user_id');
-
         return new self(
             provider: $request->input('provider'),
             amount: (float)$request->input('amount'),
             currency: $request->input('currency'),
             orderId: (int)$request->input('order_id'),
-            userId: (int)$userId,
             description: $request->input('description'),
         );
     }
@@ -54,11 +51,6 @@ class CreatePaymentDTO
     public function getDescription(): ?string
     {
         return $this->description;
-    }
-
-    public function getUserId(): int
-    {
-        return $this->userId;
     }
 
 }

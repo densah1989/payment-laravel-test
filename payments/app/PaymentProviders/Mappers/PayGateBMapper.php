@@ -1,17 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\PaymentProviders\Mappers;
 
+use App\Enums\PaymentStatus;
 use App\PaymentProviders\DTOs\CallbackDTO;
 use App\PaymentProviders\DTOs\CreatePaymentDTO;
 use App\PaymentProviders\DTOs\PaymentResponseDTO;
 
-class PayGateBMapper extends Mapper
+class PayGateBMapper implements Mapper
 {
     private const array STATUS_MAP = [
-        'created' => 'pending',
-        'success' => 'success',
-        'error' => 'failed',
+        'created' => PaymentStatus::PENDING,
+        'success' => PaymentStatus::SUCCESS,
+        'error'   => PaymentStatus::FAILED,
     ];
 
     public function toRequest(CreatePaymentDTO $dto): array
@@ -42,9 +45,9 @@ class PayGateBMapper extends Mapper
         ]);
     }
 
-    private function mapStatus(string $status): string
+    private function mapStatus(string $status): PaymentStatus
     {
         return self::STATUS_MAP[$status]
-            ?? throw new \InvalidArgumentException("Unknown PayGateB status: $status");
+            ?? throw new \InvalidArgumentException("Unknown PayGateB status: {$status}");
     }
 }

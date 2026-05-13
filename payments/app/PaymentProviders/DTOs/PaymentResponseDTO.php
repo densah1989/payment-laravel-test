@@ -1,12 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\PaymentProviders\DTOs;
+
+use App\Enums\PaymentStatus;
 
 class PaymentResponseDTO
 {
     public function __construct(
         private readonly string $externalId,
-        private readonly string $status,
+        private readonly PaymentStatus $status,
         private readonly string $paymentUrl,
     ) {
     }
@@ -24,8 +28,8 @@ class PaymentResponseDTO
     {
         return $this->externalId;
     }
-
-    public function getStatus(): string
+    
+    public function getStatus(): PaymentStatus
     {
         return $this->status;
     }
