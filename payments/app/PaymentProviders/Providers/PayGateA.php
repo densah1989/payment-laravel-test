@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\PaymentProviders\Providers;
 
 use App\Interfaces\PaymentProvider;
@@ -39,5 +41,14 @@ class PayGateA implements PaymentProvider
     public function handleCallback(array $rawData): CallbackDTO
     {
         return $this->mapper->toCallbackDTO($rawData);
+    }
+    
+    public function getCallbackRules(): array
+    {
+        return [
+            'payment_id' => ['required', 'string'],
+            'merchant_order_id' => ['required', 'string'],
+            'status' => ['required', 'string', 'in:new,paid,rejected'],
+        ];
     }
 }

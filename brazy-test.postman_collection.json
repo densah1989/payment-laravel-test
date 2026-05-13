@@ -93,9 +93,9 @@
           }
         },
         "url": {
-          "raw": "{{base_url}}/api/callbacks/paygate-a",
+          "raw": "{{base_url}}/api/callbacks/paygate_a",
           "host": ["{{base_url}}"],
-          "path": ["api", "callbacks", "paygate-a"]
+          "path": ["api", "callbacks", "paygate_a"]
         }
       },
       "response": []
@@ -124,9 +124,9 @@
           }
         },
         "url": {
-          "raw": "{{base_url}}/api/callbacks/paygate-b",
+          "raw": "{{base_url}}/api/callbacks/paygate_b",
           "host": ["{{base_url}}"],
-          "path": ["api", "callbacks", "paygate-b"]
+          "path": ["api", "callbacks", "paygate_b"]
         }
       },
       "response": []

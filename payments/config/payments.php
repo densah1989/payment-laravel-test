@@ -1,13 +1,15 @@
 <?php
 
-return [
-    'providers' => ['paygate_a', 'paygate_b'],
+declare(strict_types=1);
 
+use App\Enums\Provider;
+
+return [
     'providers_config' => [
-        'paygate_a' => [
+        Provider::A->value => [
             'base_url' => env('PAYGATE_A_BASE_URL', 'https://paygate-a.test'),
         ],
-        'paygate_b' => [
+        Provider::B->value => [
             'base_url' => env('PAYGATE_B_BASE_URL', 'https://paygate-b.test'),
         ],
     ],

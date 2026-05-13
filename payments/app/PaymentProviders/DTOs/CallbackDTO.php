@@ -1,13 +1,17 @@
 <?php
 
+declare(strict_types = 1);
+
 namespace App\PaymentProviders\DTOs;
+
+use App\Enums\PaymentStatus;
 
 class CallbackDTO
 {
     public function __construct(
         private readonly string $externalId,
         private readonly string $orderId,
-        private readonly string $status,
+        private readonly PaymentStatus $status,
     ) {
     }
 
@@ -30,7 +34,7 @@ class CallbackDTO
         return $this->orderId;
     }
 
-    public function getStatus(): string
+    public function getStatus(): PaymentStatus
     {
         return $this->status;
     }
