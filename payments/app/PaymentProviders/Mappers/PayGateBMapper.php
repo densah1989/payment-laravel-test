@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\PaymentProviders\Mappers;
 
@@ -14,7 +14,7 @@ class PayGateBMapper implements Mapper
     private const array STATUS_MAP = [
         'created' => PaymentStatus::PENDING,
         'success' => PaymentStatus::SUCCESS,
-        'error'   => PaymentStatus::FAILED,
+        'error' => PaymentStatus::FAILED,
     ];
 
     public function toRequest(CreatePaymentDTO $dto): array
