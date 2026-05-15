@@ -30,13 +30,13 @@ PayGateB).
    ./vendor/bin/sail up -d
 ```
 
-5. Generate application key:
+5. Generate the application key:
 
 ```bash
    ./vendor/bin/sail artisan key:generate
 ```
 
-6. Run migrations and seeders:
+6. Run the migrations and seeders:
 
 ```bash
    ./vendor/bin/sail artisan migrate --seed
@@ -55,8 +55,7 @@ PayGateB).
     "provider": "paygate_a",
     "amount": "100.00",
     "currency": "USD",
-    "order_id": 1,
-    //take from db after running seeders
+    "order_id": 1, //take from db after running seeders
     "description": "Test payment"
 }
 ```
@@ -81,7 +80,7 @@ Supported providers: `paygate_a`, `paygate_b`.
 
 `POST /api/callbacks/{provider}`
 
-Where `{provider}` is `paygate-a` or `paygate-b`.
+Where `{provider}` is `paygate_a` or `paygate_b`.
 
 **PayGateA payload:**
 
@@ -150,12 +149,14 @@ app/
 
 ### Adding a New Provider
 
-1. Create a mapper extending `Mapper` in `app/PaymentProviders/Mappers/`
+1. Create a mapper implementing `Mapper` in `app/PaymentProviders/Mappers/`
 2. Create a provider implementing `PaymentProvider` in `app/PaymentProviders/Providers/`
-3. Register in `AppServiceProvider`:
-
+3. Add the provider to `app/Enums/Provider.php`
+4. Register the provider in `AppServiceProvider`:
 ```php
-   'paygate_c' => new PayGateC(new PayGateCMapper(), new Client([...]))
+   Provider::C->value => new PayGateC(
+        new PayGateCMapper(),
+        new Client(['base_uri' => $config[Provider::C->value]['base_url']]),
+   ),
 ```
-
-4. Add `paygate_c` to `config/payments.php` providers list
+5. Add `paygate_c` to `config/payments.php` providers list
