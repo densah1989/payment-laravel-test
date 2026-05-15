@@ -42,7 +42,7 @@ class PayGateA implements PaymentProvider
     {
         return $this->mapper->toCallbackDTO($rawData);
     }
-    
+
     public function getCallbackRules(): array
     {
         return [

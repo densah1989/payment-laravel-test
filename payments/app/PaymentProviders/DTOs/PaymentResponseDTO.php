@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace App\PaymentProviders\DTOs;
 
@@ -28,7 +28,7 @@ class PaymentResponseDTO
     {
         return $this->externalId;
     }
-    
+
     public function getStatus(): PaymentStatus
     {
         return $this->status;
